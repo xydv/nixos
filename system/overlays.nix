@@ -2,7 +2,7 @@
 
 {
   nixpkgs.overlays = [
-    # inputs.ytm-player.overlays.default
+    inputs.claude-code.overlays.default
     (final: prev:
       let
         unstable-pkgs = import inputs.nixpkgs-unstable {

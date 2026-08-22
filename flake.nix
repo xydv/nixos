@@ -36,7 +36,7 @@
     };
 
     helium = {
-      url = "github:schembriaiden/helium-browser-nix-flake";
+      url = "github:oxcl/nix-flake-helium-browser";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -49,20 +49,17 @@
       url = "github:emrldnix/wrangler";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    claude-code.url = "github:sadjow/claude-code-nix";
   };
 
   outputs = { nixpkgs, home-manager, ... } @ inputs: {
-    # for wrangler latest builds // https://github.com/emrldnix/wrangler#using-the-nar-cache
-    nix.settings = {
-      substituters = [ "https://wrangler.cachix.org" ];
-      trusted-public-keys = [ "wrangler.cachix.org-1:N/FIcG2qBQcolSpklb2IMDbsfjZKWg+ctxx0mSMXdSs=" ];
-    };
-
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       specialArgs = { inherit inputs; };
       modules = [
         ./configuration.nix
         home-manager.nixosModules.home-manager
+        inputs.helium.nixosModules.default
         ./secrets/secrets.nix
       ];
     };

@@ -10,11 +10,19 @@
     ./hardware
   ];
 
+  swapDevices = [
+    {
+      device = "/dev/disk/by-uuid/040029bd-d2f5-491a-a841-fc11e6438fdc";
+    }
+  ];
+
   security.rtkit.enable = true;
   security.polkit.enable = true;
   security.pam.services = {
     login.fprintAuth = false;
     kde.fprintAuth = false;
+    login.enableKwallet = true;
+    sddm.enableKwallet = true;
   };
 
   nixpkgs.config.allowUnfree = true;
@@ -23,6 +31,11 @@
     "nix-command"
     "flakes"
   ];
+
+  # zoom issues on sway
+  environment.sessionVariables = {
+    NIXOS_OZONE_WL = "1";
+  };
 
   users.users.aditya = {
     isNormalUser = true;
@@ -33,16 +46,23 @@
     ];
   };
 
+  nix.settings = {
+    substituters = [ "https://wrangler.cachix.org" "https://claude-code.cachix.org" ];
+    trusted-public-keys = [ "wrangler.cachix.org-1:N/FIcG2qBQcolSpklb2IMDbsfjZKWg+ctxx0mSMXdSs=" "claude-code.cachix.org-1:YeXf2aNu7UTX8Vwrze0za1WEDS+4DuI2kVeWEE4fsRk="];
+  };
+
   environment.systemPackages = with pkgs; [
+    kdePackages.kwallet
+    kdePackages.kwallet-pam
     inputs.pano-scrobbler.packages.${pkgs.stdenv.hostPlatform.system}.default
-    inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.antigravity-nix.packages.x86_64-linux.google-antigravity-ide
     inputs.antigravity-nix.packages.x86_64-linux.google-antigravity-cli
     cloudflare-warp
     ayugram-desktop
     wl-clipboard
     alacritty
-    inputs.wrangler.packages.x86_64-linux.wrangler # i use wrangler for everything, so adding it to the system packages
+    inputs.wrangler.packages.x86_64-linux.wrangler
+    claude-code
   ];
 
   fonts.packages = with pkgs; [

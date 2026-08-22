@@ -6,5 +6,6 @@
     ./git.nix
     ./gpg.nix
     ./zed.nix
+    ./helium.nix
   ];
 }

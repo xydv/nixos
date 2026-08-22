@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ pkgs, lib, inputs, ... }:
 
 {
   home.username = "aditya";
@@ -21,6 +21,12 @@
       keybindings = lib.mkOptionDefault {
         "Mod4+d" = "exec ${pkgs.bemenu}/bin/bemenu-run";
       };
+      startup = [
+        { command = "dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway XDG_SESSION_TYPE=wayland"; }
+        { command = "sh -lc '[ -x /run/current-system/sw/libexec/pam_kwallet_init ] && /run/current-system/sw/libexec/pam_kwallet_init'"; always = false; }
+        { command = "kded6"; always = true; }
+      ];
+
       output = {
         "*" = { scale = "1.25"; };
       };
@@ -50,6 +56,7 @@
     keybase
     keybase-gui
     kbfs
+    swaybg
   ];
 
   xdg.configFile."pipewire/pipewire.conf.d/99-input-denoising.conf".text = ''
