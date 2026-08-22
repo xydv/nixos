@@ -3,7 +3,8 @@
 {
   nixpkgs.overlays = [
     inputs.claude-code.overlays.default
-    (final: prev:
+    (
+      final: prev:
       let
         unstable-pkgs = import inputs.nixpkgs-unstable {
           system = prev.stdenv.hostPlatform.system;

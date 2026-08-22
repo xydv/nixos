@@ -1,10 +1,4 @@
 {
-  imports = [
-    ./cloudflared.nix
-    ./cups.nix
-    ./pipewire.nix
-  ];
-
   services.xserver = {
     enable = true;
     xkb = {

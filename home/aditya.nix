@@ -1,4 +1,9 @@
-{ pkgs, lib, inputs, ... }:
+{
+  pkgs,
+  lib,
+  inputs,
+  ...
+}:
 
 {
   home.username = "aditya";
@@ -22,13 +27,23 @@
         "Mod4+d" = "exec ${pkgs.bemenu}/bin/bemenu-run";
       };
       startup = [
-        { command = "dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway XDG_SESSION_TYPE=wayland"; }
-        { command = "sh -lc '[ -x /run/current-system/sw/libexec/pam_kwallet_init ] && /run/current-system/sw/libexec/pam_kwallet_init'"; always = false; }
-        { command = "kded6"; always = true; }
+        {
+          command = "dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway XDG_SESSION_TYPE=wayland";
+        }
+        {
+          command = "sh -lc '[ -x /run/current-system/sw/libexec/pam_kwallet_init ] && /run/current-system/sw/libexec/pam_kwallet_init'";
+          always = false;
+        }
+        {
+          command = "kded6";
+          always = true;
+        }
       ];
 
       output = {
-        "*" = { scale = "1.25"; };
+        "*" = {
+          scale = "1.25";
+        };
       };
     };
   };
@@ -99,6 +114,6 @@
   '';
 
   imports = [
-    ./programs
+    (inputs.import-tree ./programs)
   ];
 }

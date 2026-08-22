@@ -4,14 +4,16 @@
   programs.zed-editor = {
     package = pkgs.unstable.zed-editor;
     enable = true;
-    extensions = ["crimson-theme"];
+    extensions = [ "crimson-theme" ];
     userSettings = {
       ui_font_size = 20;
       ui_font_family = "Agave";
       buffer_font_size = 20;
       buffer_font_family = "Agave";
       autosave = {
-        after_delay = { milliseconds = 1000; };
+        after_delay = {
+          milliseconds = 1000;
+        };
       };
       colorize_brackets = true;
       telemetry = {

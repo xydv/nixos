@@ -1,13 +1,13 @@
-{ pkgs, inputs, ...}:
+{ pkgs, inputs, ... }:
 
 {
   imports = [
     ./hardware-configuration.nix
-    ./system
+    (inputs.import-tree ./system)
     ./home/manager.nix
-    ./services
-    ./programs
-    ./hardware
+    (inputs.import-tree ./services)
+    (inputs.import-tree ./programs)
+    (inputs.import-tree ./hardware)
   ];
 
   swapDevices = [
@@ -40,15 +40,25 @@
   users.users.aditya = {
     isNormalUser = true;
     description = "aditya";
-    extraGroups = [ "networkmanager" "wheel" "kvm" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+      "kvm"
+    ];
     packages = with pkgs; [
       kdePackages.kate
     ];
   };
 
   nix.settings = {
-    substituters = [ "https://wrangler.cachix.org" "https://claude-code.cachix.org" ];
-    trusted-public-keys = [ "wrangler.cachix.org-1:N/FIcG2qBQcolSpklb2IMDbsfjZKWg+ctxx0mSMXdSs=" "claude-code.cachix.org-1:YeXf2aNu7UTX8Vwrze0za1WEDS+4DuI2kVeWEE4fsRk="];
+    substituters = [
+      "https://wrangler.cachix.org"
+      "https://claude-code.cachix.org"
+    ];
+    trusted-public-keys = [
+      "wrangler.cachix.org-1:N/FIcG2qBQcolSpklb2IMDbsfjZKWg+ctxx0mSMXdSs="
+      "claude-code.cachix.org-1:YeXf2aNu7UTX8Vwrze0za1WEDS+4DuI2kVeWEE4fsRk="
+    ];
   };
 
   environment.systemPackages = with pkgs; [

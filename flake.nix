@@ -4,8 +4,12 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
-    flake-parts.url = "github:hercules-ci/flake-parts";
-    apple-fonts.url= "github:Lyndeno/apple-fonts.nix";
+
+    flake-parts = {
+      url = "github:hercules-ci/flake-parts";
+      inputs.nixpkgs-lib.follows = "nixpkgs";
+    };
+
     import-tree.url = "github:vic/import-tree";
 
     home-manager = {
@@ -21,18 +25,6 @@
     pano-scrobbler = {
       url = "github:kawaiiDango/pano-scrobbler-flake";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    moonlight = {
-      url = "github:moonlight-mod/moonlight";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    zen-browser = {
-      url = "github:0xc000022070/zen-browser-flake";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-      };
     };
 
     helium = {
@@ -53,15 +45,52 @@
     claude-code.url = "github:sadjow/claude-code-nix";
   };
 
-  outputs = { nixpkgs, home-manager, ... } @ inputs: {
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-      specialArgs = { inherit inputs; };
-      modules = [
-        ./configuration.nix
-        home-manager.nixosModules.home-manager
-        inputs.helium.nixosModules.default
-        ./secrets/secrets.nix
-      ];
+  outputs =
+    {
+      nixpkgs,
+      home-manager,
+      helium,
+      flake-parts,
+      ...
+    }@inputs:
+    flake-parts.lib.mkFlake { inherit inputs; } {
+      systems = [ "x86_64-linux" ];
+
+      perSystem =
+        { pkgs, ... }:
+        {
+          # `nix fmt` (no args) formats the whole tree via PRJ_ROOT; `nix fmt <paths>`
+          # forwards straight to nixfmt, which doesn't recurse into directories itself.
+          formatter = pkgs.writeShellApplication {
+            name = "fmt";
+            runtimeInputs = [
+              pkgs.nixfmt
+              pkgs.findutils
+            ];
+            text = ''
+              if [ "$#" -eq 0 ]; then
+                find "''${PRJ_ROOT:-.}" -name '*.nix' -print0 | xargs -0 --no-run-if-empty nixfmt
+              else
+                nixfmt "$@"
+              fi
+            '';
+          };
+          devShells.default = pkgs.mkShellNoCC {
+            packages = [
+              pkgs.nixd
+              pkgs.nixfmt
+            ];
+          };
+        };
+
+      flake.nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs; };
+        modules = [
+          ./configuration.nix
+          home-manager.nixosModules.home-manager
+          helium.nixosModules.default
+          ./secrets/secrets.nix
+        ];
+      };
     };
-  };
 }
