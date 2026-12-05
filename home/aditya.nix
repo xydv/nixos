@@ -52,10 +52,9 @@
     (discord.override {
       withOpenASAR = true;
     })
-    unstable.pear-desktop
-    unstable.cloudflared
+    # unstable.cloudflared
     unstable.telegram-desktop
-    ente-desktop
+    # ente-desktop
     mpv
     kdePackages.kdenlive
     helix
@@ -63,14 +62,8 @@
     devenv
     nixd
     bemenu
-    qbittorrent
-    typescript-language-server
+    # typescript-language-server
     bun
-    vscode-fhs
-    unstable.kotatogram-desktop
-    keybase
-    keybase-gui
-    kbfs
     swaybg
   ];
 

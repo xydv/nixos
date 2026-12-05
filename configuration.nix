@@ -25,12 +25,19 @@
     sddm.enableKwallet = true;
   };
 
-  nixpkgs.config.allowUnfree = true;
-
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"
   ];
+
+  nixpkgs.config.allowUnfree = true;
+  nixpkgs.config.permittedInsecurePackages = [
+    "pnpm-10.34.0"
+  ];
+
+  virtualisation.docker = {
+    enable = true;
+  };
 
   # zoom issues on sway
   environment.sessionVariables = {
@@ -64,14 +71,12 @@
   environment.systemPackages = with pkgs; [
     kdePackages.kwallet
     kdePackages.kwallet-pam
-    inputs.pano-scrobbler.packages.${pkgs.stdenv.hostPlatform.system}.default
-    inputs.antigravity-nix.packages.x86_64-linux.google-antigravity-ide
+    # inputs.pano-scrobbler.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.antigravity-nix.packages.x86_64-linux.google-antigravity-cli
-    cloudflare-warp
-    ayugram-desktop
+    # cloudflare-warp
     wl-clipboard
-    alacritty
-    inputs.wrangler.packages.x86_64-linux.wrangler
+    # inputs.wrangler.packages.x86_64-linux.wrangler
+    android-file-transfer
     claude-code
   ];
 

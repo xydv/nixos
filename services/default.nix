@@ -13,4 +13,5 @@
   services.cloudflare-warp.enable = true;
   services.fprintd.enable = true;
   services.keybase.enable = false; # not using rn
+  # services.gvfs.enable = true; # for mtp (android)
 }
